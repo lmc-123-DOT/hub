@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大肥鱼 · 项目集合</title>
+<meta name="description" content="大肥鱼的项目集合：手机 App、网页、Windows 工具和 GitHub 开源项目，一个入口都在这里。">
+<meta name="theme-color" content="#f4f0e8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大肥鱼 · 项目集合">
+<meta property="og:description" content="手机 App、网页、工具、开源项目。一个入口，点开就能用。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f4f0e8;
+    --card:#fffdf8;
+    --ink:#17181c;
+    --muted:#6d6a63;
+    --faint:#a39d92;
+    --line:rgba(23,24,28,.10);
+    --line-2:rgba(23,24,28,.18);
+    --blue:#2457ff;
+    --coral:#ff6b4a;
+    --r:18px;
+    --maxw:1120px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font);line-height:1.6;
+    background:
+      radial-gradient(900px 520px at 10% -8%,#e5eeff 0,transparent 60%),
+      radial-gradient(720px 430px at 96% 0%,#ffe9df 0,transparent 56%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(36,87,255,.18);color:var(--ink)}
+  a{color:inherit}
+  .wrap{width:min(var(--maxw),100% - 48px);margin:0 auto}
+  @media (max-width:520px){.wrap{width:calc(100% - 32px)}}
+
+  /* ---------- top ---------- */
+  .top{
+    position:sticky;top:0;z-index:30;
+    background:rgba(244,240,232,.82);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(23,24,28,.07);
+  }
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;font-size:15px;letter-spacing:.01em}
+  .brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 4px 12px rgba(20,30,60,.15)}
+  .brand-sub{font-size:11.5px;font-weight:550;color:var(--faint);margin-left:2px;letter-spacing:.04em}
+  .top-nav{display:flex;align-items:center;gap:18px;font-size:12.5px;color:var(--muted)}
+  .top-nav a{text-decoration:none;transition:color .18s}
+  .top-nav a:hover{color:var(--ink)}
+  .top-nav .now{font-family:var(--serif);font-style:italic;color:var(--faint);font-size:12px}
+  @media (max-width:560px){.brand-sub,.top-nav .now{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 18px}
+  .kicker{margin:0;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--blue);letter-spacing:.01em}
+  h1{
+    margin:15px 0 18px;font-size:clamp(44px,7vw,78px);line-height:1.08;letter-spacing:-.048em;font-weight:800;
+  }
+  h1 .mark{color:var(--blue)}
+  .lede{margin:0;max-width:34em;color:var(--muted);font-size:clamp(14.5px,3.6vw,16.5px);line-height:1.7}
+  .meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:700}
+  .meta i{font-style:normal;color:#c9c1b4}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0 12px}
+  .search{position:relative;flex:1;min-width:230px}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+  .search input{
+    width:100%;height:44px;padding:0 14px 0 40px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-family:var(--font);font-size:13px;outline:none;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .search input::placeholder{color:#b0a99d}
+  .search input:focus{border-color:rgba(36,87,255,.5);box-shadow:0 0 0 3px rgba(36,87,255,.08)}
+  .filters{display:flex;gap:7px;flex-wrap:wrap}
+  .filter{
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    font-family:var(--font);font-size:12px;padding:9px 14px;border-radius:999px;cursor:pointer;
+    transition:background .16s,color .16s,border-color .16s;
+  }
+  .filter:hover{color:var(--ink);border-color:var(--line-2)}
+  .filter.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:650}
+
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 14px}
+  .list-head h2{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .list-head span{font-family:var(--mono);font-size:11px;color:var(--faint)}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    display:flex;flex-direction:column;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+    animation:rise .55s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 18px 38px rgba(30,35,60,.10)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .cover{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#ece7dd;border-bottom:1px solid rgba(23,24,28,.06)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .cover img{transform:scale(1.035)}
+  .cover--web{padding-top:22px;background:#f1ece2}
+  .cover--web .chrome{
+    position:absolute;top:0;left:0;right:0;height:22px;z-index:2;
+    display:flex;align-items:center;gap:4px;padding:0 10px;
+    background:#f1ece2;border-bottom:1px solid rgba(23,24,28,.06);
+  }
+  .cover--web .chrome i{width:5px;height:5px;border-radius:50%;background:#cfc7b8}
+  .cover--web img{position:absolute;top:22px;left:0;width:100%;height:calc(100% - 22px)}
+  .cover--tool{
+    display:grid;place-items:center;
+    background:
+      radial-gradient(300px 200px at 25% 12%,color-mix(in srgb,var(--tint) 22%,transparent),transparent 70%),
+      linear-gradient(135deg,#f8f2e7,#efe5d5);
+  }
+  .cover--tool .t-label{position:absolute;left:14px;top:12px;font:10px var(--mono);letter-spacing:.14em;color:#9a8f7e}
+  .cover--tool .t-size{position:absolute;right:14px;bottom:12px;font:10px var(--mono);color:#9a8f7e}
+  .cover--tool .t-glyph{
+    width:96px;height:96px;border-radius:26px;display:grid;place-items:center;
+    background:#fffdf8;border:1px solid rgba(0,0,0,.05);box-shadow:0 12px 26px rgba(70,50,20,.12);
+    font-size:32px;font-weight:850;color:var(--tint);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover .cover--tool .t-glyph{transform:scale(1.05) rotate(-2deg)}
+  .cover--oss{
+    display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:16px;
+    background:radial-gradient(320px 200px at 85% 8%,rgba(139,92,246,.24),transparent 65%),#0d1117;
+    color:#e6edf3;
+  }
+  .cover--oss::before{content:"</>";position:absolute;right:16px;top:8px;font:700 36px var(--mono);color:rgba(255,255,255,.1)}
+  .cover--oss .o-label{font:10px var(--mono);letter-spacing:.14em;color:#8b949e;position:relative;z-index:1}
+  .cover--oss .o-repo{font:12px var(--mono);line-height:1.45;color:#e6edf3;word-break:break-all;position:relative;z-index:1}
+
+
+  .body{display:flex;flex-direction:column;gap:8px;padding:16px 17px 17px;flex:1}
+  .row{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(36,87,255,.10)}
+  .dot--web{background:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.12)}
+  .dot--tool{background:#c98a2e;box-shadow:0 0 0 3px rgba(201,138,46,.14)}
+  .dot--oss{background:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.14)}
+  .size{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--faint);font-weight:500}
+  h3{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:750}
+  h3 a{text-decoration:none}
+  h3 a:hover{color:var(--blue)}
+  .desc{
+    margin:0;color:var(--muted);font-size:12.5px;line-height:1.65;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:10.5px;color:#7b756a;background:#f5f1e9;border:1px solid rgba(23,24,28,.05);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+    background:var(--ink);color:#fff;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;
+    transition:background .16s,transform .16s;
+  }
+  .btn:hover{background:var(--blue);transform:translateY(-1px)}
+  .btn svg{width:12px;height:12px}
+  .alt{margin-left:auto;font-size:11.5px;color:var(--faint);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
+  .alt:hover{color:var(--ink);border-color:var(--line-2)}
+
+  /* ---------- featured ---------- */
+  .card--featured{grid-column:1/-1;display:grid;grid-template-columns:1.18fr .82fr;align-items:stretch;background:#0b0d13;border-color:rgba(255,255,255,.1)}
+  .card--featured .cover{aspect-ratio:auto;height:100%;min-height:340px;border-bottom:0;border-right:1px solid rgba(255,255,255,.09);background:#06070a}
+  .card--featured .cover img{position:relative;z-index:1;height:100%;object-fit:contain}
+  .card--featured .body{background:#0b0d13;color:#eef2f8;padding:28px 30px;justify-content:center}
+  .card--featured .row{color:#8b94a7}
+  .card--featured .size{color:#8b94a7}
+  .card--featured h3{font-size:clamp(26px,3.6vw,34px);letter-spacing:-.03em;color:#fff}
+  .card--featured h3 a:hover{color:#9fc4ff}
+  .card--featured .desc{font-size:13.5px;-webkit-line-clamp:3;max-width:36ch;color:#b9c3d5}
+  .card--featured .tag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:#b9c3d5}
+  .card--featured .btn{background:var(--blue);color:#fff}
+  .card--featured .btn:hover{background:#0f3fd8}
+  .card--featured .alt{color:#8b94a7}
+  .card--featured .alt:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+  @media (max-width:760px){
+    .card--featured{grid-template-columns:1fr}
+    .card--featured .cover{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+    .card--featured .body{padding:18px 18px 20px}
+  }
+
+  .empty{padding:70px 0;text-align:center;color:var(--faint);font-size:13px}
+
+  .links-sec{margin-top:34px;padding:26px 0 0;border-top:1px solid var(--line)}
+  .links-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .links-head h2{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .links-head span{font-size:11.5px;color:var(--faint)}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .links a{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    text-decoration:none;font-size:12px;transition:color .16s,border-color .16s,transform .16s;
+  }
+  .links a:hover{color:var(--ink);border-color:var(--line-2);transform:translateY(-1px)}
+  .links a span{color:var(--faint)}
+
+  .foot-page{margin-top:46px;padding:24px 0 46px;border-top:1px solid var(--line);color:var(--faint);font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .foot-page a{color:var(--muted);text-decoration:none}
+  .foot-page a:hover{color:var(--ink)}
+  .sep{color:#cfc7b8;margin:0 7px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  :focus-visible{outline:2px solid rgba(36,87,255,.6);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">
+      <img src="favicon.svg" alt="" width="30" height="30">
+      <span>大肥鱼</span><span class="brand-sub">项目集合</span>
+    </a>
+    <nav class="top-nav">
+      <span class="now">Selected projects · 2026</span>
+      <a href="https://github.com/lmc-123-DOT" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="top">
+    <p class="kicker">A small index of things I keep.</p>
+    <h1>做过的，<br><span class="mark">都放在这里。</span></h1>
+    <p class="lede">手机 App、网页、工具、开源项目。一个入口，点开就能用；碰一碰卡片或扫码，也都是这一页。</p>
+    <div class="meta">
+      <span><b id="statAll">19</b> 个项目</span><i>·</i>
+      <span><b id="statApp">6</b> 个 App</span><i>·</i>
+      <span><b id="statWeb">4</b> 个网页</span><i>·</i>
+      <span><b id="statTool">5</b> 个工具</span><i>·</i>
+      <span><b id="statOss">4</b> 个开源</span>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="search" type="search" placeholder="搜项目、标签…" autocomplete="off" aria-label="搜索项目">
+      </label>
+      <div class="filters" id="filters">
+        <button class="filter active" data-type="all" type="button">全部</button>
+        <button class="filter" data-type="app" type="button">应用</button>
+        <button class="filter" data-type="web" type="button">网页</button>
+        <button class="filter" data-type="tool" type="button">工具</button>
+        <button class="filter" data-type="oss" type="button">开源</button>
+      </div>
+    </div>
+    <div class="list-head"><h2>全部项目</h2><span id="resultCount">19</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>没有找到，换个词试试。</div>
+
+    <div class="links-sec">
+      <div class="links-head"><h2>链接</h2><span>常用入口</span></div>
+      <div class="links">
+        <a href="https://github.com/lmc-123-DOT" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <a href="https://gitee.com/lmc-wmm" target="_blank" rel="noopener">Gitee <span>↗</span></a>
+        <a href="https://go.chimneys.ai/" target="_blank" rel="noopener">DSH Go 官网 <span>↗</span></a>
+        <a href="https://tui.chimneys.ai/" target="_blank" rel="noopener">DSH-TUI <span>↗</span></a>
+        <a href="https://lmc-123-dot.github.io/lingualens-site/" target="_blank" rel="noopener">语镜 <span>↗</span></a>
+        <a href="https://lmc-123-dot.github.io/lmc-wmm-/" target="_blank" rel="noopener">个人作品集 <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot-page">
+  <span>大肥鱼 · 2026 · 一个入口，所有项目</span>
+  <span>
+    <a href="https://lmc-123-dot.github.io/dshgo/" target="_blank" rel="noopener">DSH Go</a><span class="sep">·</span>
+    <a href="https://github.com/lmc-123-DOT" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
+    碰一碰 / 扫码都是这一页
+  </span>
+</footer>
+
+<script>
+const PROJECTS = [
+  {
+    id: 'dshgo', name: 'DSH Go', type: 'app', size: '272 MB',
+    desc: '把 DeepSeek Harness 装进口袋。手机本机跑，也能遥控电脑。',
+    tags: ['AI', 'Android', '远程'], cover: 'covers/dshgo.png', featured: true,
+    url: 'https://lmc-123-dot.github.io/dshgo/', cta: '下载 / 详情', external: true,
+    alt: 'https://go.chimneys.ai/', altLabel: '官方页'
+  },
+  {
+    id: 'toolbox', name: '大肥鱼工具箱', type: 'app', size: '0.8 MB',
+    desc: '47 个小工具塞进一个 App：图片、视频、编码、计算、纪念日，断网也能用。',
+    tags: ['工具', '离线'], cover: 'covers/toolbox.png',
+    url: 'files/toolbox.apk', cta: '下载 APK', download: true
+  },
+  {
+    id: 'album', name: '我的相册', type: 'web', size: '网页',
+    desc: '琳琳的追星相册：一百零一张现场照片，按进场顺序排好。',
+    tags: ['相册', '摄影'], cover: 'covers/album.png',
+    url: 'https://lmc-123-dot.github.io/wmmzxm/', cta: '打开网页', external: true,
+    alt: 'https://github.com/lmc-123-DOT/wmmzxm', altLabel: '源码'
+  },
+  {
+    id: 'calc', name: '计算板', type: 'app', size: '0.2 MB',
+    desc: '单文件数学工具：计算器、函数画板、导数积分、矩阵和 3D 曲面。',
+    tags: ['数学', '离线'], cover: 'covers/calc.png',
+    url: 'files/calc-board.apk', cta: '下载 APK', download: true,
+    alt: 'https://lmc-123-dot.github.io/calc-board/', altLabel: '网页版'
+  },
+  {
+    id: 'portfolio', name: '个人作品集', type: 'web', size: '网页',
+    desc: '网页作品、学习记录和一点碎碎念，都是手写的 HTML 和 CSS。',
+    tags: ['作品集', 'HTML'], cover: 'covers/portfolio.png',
+    url: 'https://lmc-123-dot.github.io/lmc-wmm-/', cta: '打开网页', external: true,
+    alt: 'https://github.com/lmc-123-DOT/lmc-wmm-', altLabel: '源码'
+  },
+  {
+    id: 'ledger', name: '大鱼记账', type: 'app', size: '0.1 MB',
+    desc: '监听微信 / 支付宝支付通知自动记账，也能导入账单 CSV；数据只存本地。',
+    tags: ['记账', '本地'], cover: 'covers/ledger.png',
+    url: 'files/ledger.apk', cta: '下载 APK', download: true
+  },
+  {
+    id: 'lingualens', name: '语镜翻译', type: 'web', size: '网页',
+    desc: '把一篇文章逐段翻译成 25 种语言，同时标出语法点，像翻索引一样读。',
+    tags: ['翻译', '阅读'], cover: 'covers/lingualens.png',
+    url: 'https://lmc-123-dot.github.io/lingualens-site/', cta: '打开网页', external: true,
+    alt: 'https://github.com/lmc-123-DOT/lingualens-site', altLabel: '源码'
+  },
+  {
+    id: 'timetable', name: '托普课表', type: 'app', size: '0.06 MB',
+    desc: '托普正方教务课表导入，按当前周显示要上的课，能导出 .ics 日历。',
+    tags: ['课表', '校园'], cover: 'covers/timetable.png',
+    url: 'files/timetable.apk', cta: '下载 APK', download: true
+  },
+  {
+    id: 'birthday', name: '生日 18', type: 'web', size: '网页',
+    desc: '18 岁生日祝福，做成能点的交互页；点开有烟花和一段写给她的话。',
+    tags: ['生日', '交互'], cover: 'covers/birthday.png',
+    url: 'https://lmc-123-dot.github.io/birthday18/', cta: '打开网页', external: true,
+    alt: 'https://github.com/lmc-123-DOT/birthday18', altLabel: '源码'
+  },
+  {
+    id: 'dafyu', name: '大肥鱼', type: 'app', size: '0.08 MB',
+    desc: '会主动找你聊天的 AI 伙伴，聊天、朋友圈、QQ 桥接都在里面。',
+    tags: ['AI', '聊天'], cover: 'covers/dafyu.png',
+    url: 'files/dafyu-chat.apk', cta: '下载 APK', download: true
+  },
+  {
+    id: 'lk-remote', name: 'LK电脑遥控台', type: 'tool', size: '43 MB',
+    desc: '用 adb 遥控手机：装 LK 皮肤、开悬浮窗、截图、抓日志。',
+    tags: ['LK', 'ADB', 'Windows'], glyph: 'LK', tint: '#d98b3a',
+    url: 'https://github.com/lmc-123-DOT/hub/releases/download/v1/lk-remote.zip', cta: '下载 ZIP', external: true
+  },
+  {
+    id: 'lk-skins', name: 'LK皮肤图鉴', type: 'tool', size: '36 MB',
+    desc: '17,563 个 LK 皮肤离线图鉴：搜索、筛选、收藏、看大图。',
+    tags: ['LK', '离线'], glyph: '皮', tint: '#b07a4a',
+    url: 'https://github.com/lmc-123-DOT/hub/releases/download/v1/lk-skins.zip', cta: '下载 ZIP', external: true
+  },
+  {
+    id: 'pet', name: '粉粉大肥鱼桌宠', type: 'tool', size: '15 MB',
+    desc: '桌面上养一只会动的粉鱼，点它会有反应。',
+    tags: ['桌宠', '摸鱼'], glyph: '🐟', tint: '#ff7fa8',
+    url: 'https://github.com/lmc-123-DOT/hub/releases/download/v1/pet.zip', cta: '下载 ZIP', external: true
+  },
+  {
+    id: 'robot', name: '大肥鱼机器人', type: 'tool', size: '86 MB',
+    desc: '住在电脑里的鲸鱼娘：会聊天、换音色、写日记、发消息。无个人数据版。',
+    tags: ['AI', '桌宠'], glyph: '🤖', tint: '#7b6bff',
+    url: 'https://github.com/lmc-123-DOT/hub/releases/download/v1/robot-clean.zip', cta: '下载 ZIP', external: true
+  },
+  {
+    id: 'toolbox-win', name: '大肥鱼工具箱 电脑版', type: 'tool', size: '1.4 MB',
+    desc: '47 个工具的 Windows 版，离线可用，WebView2 独立窗口。',
+    tags: ['工具', '离线'], glyph: 'T', tint: '#c9a227',
+    url: 'files/toolbox-win.zip', cta: '下载 ZIP', download: true
+  },
+  {
+    id: 'tyx', name: 'tyx 签名动画', type: 'oss', size: '5.5 MB', repo: 'tangyx527/tyx-signature',
+    desc: '把名字写成逐笔动画，浏览器里导出 MP4。',
+    tags: ['签名', '动画', 'MIT'],
+    url: 'files/tyx-signature.zip', cta: '下载 ZIP', download: true,
+    alt: 'https://tangyx527.github.io/tyx-signature/', altLabel: '在线体验'
+  },
+  {
+    id: 'mct', name: 'MifareClassicTool', type: 'oss', size: '3.8 MB', repo: 'ikarus23/MifareClassicTool',
+    desc: 'Android NFC 卡读写：读 M1、写卡、解卡。',
+    tags: ['NFC', 'Android', 'GPL'],
+    url: 'https://github.com/ikarus23/MifareClassicTool', cta: 'GitHub', external: true,
+    alt: 'files/mct.apk', altLabel: '下载 APK'
+  },
+  {
+    id: 'napcat', name: 'NapCatQQ', type: 'oss', size: 'GitHub', repo: 'NapNeko/NapCatQQ',
+    desc: 'QQ 机器人框架，让机器人登录 QQ、收发消息。',
+    tags: ['QQ', '机器人'],
+    url: 'https://github.com/NapNeko/NapCatQQ', cta: 'GitHub', external: true
+  },
+  {
+    id: 'libnfc', name: 'libnfc', type: 'oss', size: 'GitHub', repo: 'nfc-tools/libnfc',
+    desc: 'NFC 命令行工具链：nfc-list、mfoc、mfcuk。',
+    tags: ['NFC', 'CLI'],
+    url: 'https://github.com/nfc-tools/libnfc', cta: 'GitHub', external: true
+  }
+];
+
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+const resultCount = document.getElementById('resultCount');
+const search = document.getElementById('search');
+const filterBox = document.getElementById('filters');
+
+const statAll = document.getElementById('statAll');
+const statApp = document.getElementById('statApp');
+const statWeb = document.getElementById('statWeb');
+const statTool = document.getElementById('statTool');
+const statOss = document.getElementById('statOss');
+
+statAll.textContent = PROJECTS.length;
+statApp.textContent = PROJECTS.filter(p => p.type === 'app').length;
+statWeb.textContent = PROJECTS.filter(p => p.type === 'web').length;
+statTool.textContent = PROJECTS.filter(p => p.type === 'tool').length;
+statOss.textContent = PROJECTS.filter(p => p.type === 'oss').length;
+
+const state = { type: 'all', q: '' };
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+const down = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
+
+function attrs(p) {
+  return (p.external ? ' target="_blank" rel="noopener"' : '') + (p.download ? ' download' : '');
+}
+
+function tagsHTML(tags) {
+  return `<div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
+}
+
+function coverHTML(p) {
+  if (p.type === 'tool') {
+    return `<a class="cover cover--tool" style="--tint:${p.tint}" href="${p.url}"${attrs(p)} aria-label="${p.name}">
+      <span class="t-label">WINDOWS</span>
+      <span class="t-glyph">${p.glyph}</span>
+      <span class="t-size">${p.size}</span>
+    </a>`;
+  }
+  if (p.type === 'oss') {
+    return `<a class="cover cover--oss" href="${p.url}"${attrs(p)} aria-label="${p.name}">
+      <span class="o-label">OPEN SOURCE · GITHUB</span>
+      <span class="o-repo">${p.repo}</span>
+    </a>`;
+  }
+  const web = p.type === 'web';
+  return `<a class="cover${web ? ' cover--web' : ''}" href="${p.url}"${attrs(p)} aria-label="${p.name}">
+    ${web ? '<span class="chrome"><i></i><i></i><i></i></span>' : ''}
+    <img src="${p.cover}" alt="${p.name} 预览" loading="eager" decoding="async">
+  </a>`;
+}
+
+const TYPE = {
+  app: { label: 'App', dot: '' },
+  web: { label: 'Web', dot: ' dot--web' },
+  tool: { label: 'Tool', dot: ' dot--tool' },
+  oss: { label: 'OSS', dot: ' dot--oss' }
+};
+
+function bodyHTML(p) {
+  const t = TYPE[p.type] || TYPE.app;
+  const icon = p.download ? down : arrow;
+  return `<div class="body">
+    <div class="row">
+      <span class="dot${t.dot}"></span>
+      <span>${t.label}${p.featured ? ' · 推荐' : ''}</span>
+      <span class="size">${p.size || 'GitHub'}</span>
+    </div>
+    <h3><a href="${p.url}"${attrs(p)}>${p.name}</a></h3>
+    <p class="desc">${p.desc}</p>
+    ${tagsHTML(p.tags)}
+    <div class="foot">
+      <a class="btn" href="${p.url}"${attrs(p)}>${p.cta} ${icon}</a>
+      ${p.alt ? `<a class="alt" href="${p.alt}" target="_blank" rel="noopener">${p.altLabel}</a>` : ''}
+    </div>
+  </div>`;
+}
+
+function cardHTML(p) {
+  return `<article class="card${p.featured ? ' card--featured' : ''}" data-type="${p.type}">
+    ${coverHTML(p)}
+    ${bodyHTML(p)}
+  </article>`;
+}
+
+function matches(p) {
+  if (state.type !== 'all' && p.type !== state.type) return false;
+  if (!state.q) return true;
+  return `${p.name} ${p.desc} ${p.tags.join(' ')} ${p.repo || ''}`.toLowerCase().includes(state.q);
+}
+
+function render() {
+  const list = PROJECTS.filter(matches);
+  grid.innerHTML = list.map(cardHTML).join('');
+  empty.hidden = list.length > 0;
+  resultCount.textContent = list.length;
+}
+
+filterBox.addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter');
+  if (!btn) return;
+  state.type = btn.dataset.type;
+  [...filterBox.querySelectorAll('.filter')].forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+search.addEventListener('input', () => {
+  state.q = search.value.trim().toLowerCase();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
+
