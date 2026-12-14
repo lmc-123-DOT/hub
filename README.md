@@ -2,10 +2,12 @@
 
 一个总入口：手机 App、网页、Windows 工具、GitHub 开源项目都收在同一页。碰一碰 NFC 卡 / 扫码进这里，再挑。
 
+**已上线：<https://lmc-123-dot.github.io/hub/>**
+仓库：<https://github.com/lmc-123-DOT/hub>
+
 - 本地预览：`index.html`
 - 预览截图：`shots/android.png`、`shots/desktop.png`、`shots/desktop-full.png`
-- 计划地址：`https://lmc-123-dot.github.io/hub/`
-- 还没发布
+- 部署副本：`dist-hub/`（页面 + 小文件；大工具在 GitHub Release `v1`）
 
 ## 现在收了什么（19 个）
 
@@ -62,5 +64,12 @@
 
 ## 发布
 
-计划新建仓库 `hub`，上传 `index.html`、`favicon.svg`、`covers/`、`files/` 里的文件，开 GitHub Pages。
-大文件（机器人 86MB、LK 43MB、图鉴 36MB 等）建议走 GitHub Releases，别全塞进 Pages 仓库。
+已经发布在 GitHub Pages：`https://lmc-123-dot.github.io/hub/`。
+
+- 页面、封面、小 APK / 小 ZIP 在仓库里；
+- 大工具（LK 43MB、图鉴 36MB、桌宠 15MB、机器人 86MB）在 GitHub Release `v1`：
+  `https://github.com/lmc-123-DOT/hub/releases/download/v1/<文件名>`
+- 机器人是无个人数据版（已剔除 `data/` 和个人 `config.json`）。
+
+更新页面时改根目录 `index.html`，同步到 `dist-hub/`，再上传 `index.html` 和改动的文件。
+GitHub 的 git 推送在这台机器上不稳定时，可以用网页上传或 Contents API。
